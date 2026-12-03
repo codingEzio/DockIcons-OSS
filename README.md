@@ -14,6 +14,10 @@ Deno 2 runs the offline catalog commands. App inspection, PNG-to-ICNS packaging 
 require macOS and Xcode Command Line Tools. No npm package, account, AI service or background
 service is required. See [dependencies](DEPENDENCIES.md).
 
+Use `./dock-icons pack IMAGE.png OUTPUT.icns` to package a square PNG of at least 1024 px with
+transparent corners. The command verifies the ICNS, prints its SHA-256, and requires a new output
+path.
+
 ```sh
 ./dock-icons help
 ./dock-icons list

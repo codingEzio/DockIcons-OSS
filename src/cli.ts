@@ -489,8 +489,17 @@ async function addIcon(value: Catalog): Promise<Icon> {
 async function main() {
   if (command === "help") {
     console.log(
-      "X-DockIcons 0.1.0\n./dock-icons list | check | prompt [ID]\n./dock-icons status|export|apply|restore|default ID [--app /path/Name.app] [--state-dir /path]\n./dock-icons default ID clears to the current built-in icon; restore returns the captured baseline.\n./dock-icons export ID OUTPUT.png\n./dock-icons add ID IMAGE.png --bundle-id ID --name NAME --rights-owner OWNER\n--catalog /absolute/catalog.json selects a separate collection. App actions require macOS + Xcode Command Line Tools. No App is quit or relaunched.",
+      "X-DockIcons 0.1.0\n./dock-icons list | check | prompt [ID]\n./dock-icons status|export|apply|restore|default ID [--app /path/Name.app] [--state-dir /path]\n./dock-icons default ID clears to the current built-in icon; restore returns the captured baseline.\n./dock-icons export ID OUTPUT.png\n./dock-icons pack IMAGE.png OUTPUT.icns\n./dock-icons add ID IMAGE.png --bundle-id ID --name NAME --rights-owner OWNER\n--catalog /absolute/catalog.json selects a separate collection. Pack and App actions require macOS + Xcode Command Line Tools. No App is quit or relaunched.",
     );
+    return;
+  }
+  if (command === "pack") {
+    if (!id || !/\.png$/i.test(id) || args.length !== 1 || !/\.icns$/i.test(args[0])) {
+      throw Error("Usage: ./dock-icons pack IMAGE.png OUTPUT.icns");
+    }
+    const [output] = args;
+    await withExclusiveOutput(output, (staged) => pack(id, staged));
+    json({ output, format: "icns", sha256: await hash(output) });
     return;
   }
   if (command === "add") {

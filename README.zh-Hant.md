@@ -13,6 +13,9 @@
 離線圖庫命令需要 Deno 2。檢查 App、PNG 轉 ICNS 與圖示操作需要 macOS 及 Xcode Command Line Tools。
 不需要 npm 套件、帳號、AI 服務或背景服務。詳見[依賴](DEPENDENCIES.md)。
 
+用 `./dock-icons pack IMAGE.png OUTPUT.icns` 打包至少 1024 px、四角透明的方形 PNG。命令驗證
+ICNS、輸出 SHA-256，並要求使用新路徑。
+
 ```sh
 ./dock-icons help
 ./dock-icons list
