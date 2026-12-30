@@ -1,0 +1,17 @@
+id = "dockicons"
+name = "X-DockIcons"
+kind = "lib"
+status = "active"
+managed = true
+exempt = false
+autostart = false
+data_paths = ["./Local"]
+config_paths = ["./deno.json", "./catalog.json", "./Local/config.json"]
+git_policy = "private"
+
+[backup]
+"policy" = "preserve in place"
+
+[package]
+"profile" = "tree"
+"inputs" = ["dock-icon", "dock-icons", "src", "styles", "catalog.json", "deno.json", "CREDITS.md"]
